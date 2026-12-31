@@ -1,0 +1,277 @@
+rakesh@LAPTOP-3JMOSN49:~$ mkdir -p os-lab-2
+cd os-lab-2
+pwd
+/home/rakesh/os-lab-2
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ echo "Welcome to Operating Systems Lab" > file1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ cat file1.txt
+Welcome to Operating Systems Lab
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ ls -l file1.txt
+-rw-r--r-- 1 rakesh rakesh 33 Dec 31 09:00 file1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ chmod 644 file1.txt
+ls -l file1.txt
+-rw-r--r-- 1 rakesh rakesh 33 Dec 31 09:00 file1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ chmod u+x file1.txt
+ls -l file1.txt
+-rwxr--r-- 1 rakesh rakesh 33 Dec 31 09:00 file1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ chmod g+w file1.txt
+ls -l file1.txt
+-rwxrw-r-- 1 rakesh rakesh 33 Dec 31 09:00 file1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ chmod o-r file1.txt
+ls -l file1.txt
+-rwxrw---- 1 rakesh rakesh 33 Dec 31 09:00 file1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ chmod 777 file1.txt
+ls -l file1.txt
+-rwxrwxrwx 1 rakesh rakesh 33 Dec 31 09:00 file1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ chmod 755 file1.txt
+ls -l file1.txt
+-rwxr-xr-x 1 rakesh rakesh 33 Dec 31 09:00 file1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ chmod 644 file1.txt
+ls -l file1.txt
+-rw-r--r-- 1 rakesh rakesh 33 Dec 31 09:00 file1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ chmod 600 file1.txt
+ls -l file1.txt
+-rw------- 1 rakesh rakesh 33 Dec 31 09:00 file1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ chmod 200 file1.txt
+ls -l file1.txt
+--w------- 1 rakesh rakesh 33 Dec 31 09:00 file1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ chmod u+r file1.txt
+cat file1.txt
+Welcome to Operating Systems Lab
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ chmod 444 file1.txt
+ls -l file1.txt
+-r--r--r-- 1 rakesh rakesh 33 Dec 31 09:00 file1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ echo "New Line" >> file1.txt
+-bash: file1.txt: Permission denied
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ chmod u+w file1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ echo "New Line" >> file1.txt
+cat file1.txt
+Welcome to Operating Systems Lab
+New Line
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ echo -e '#!/bin/bash\necho "Welcome to OS Lab"' > hello.sh
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ chmod u+x hello.sh
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ ./hello.sh
+Welcome to OS Lab
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ whoami
+rakesh
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ id
+uid=1000(rakesh) gid=1000(rakesh) groups=1000(rakesh),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),100(users),105(netdev)
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ sudo chown root:root file1.txt
+[sudo: authenticate] Password:
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ ls -l file1.txt
+-rw-r--r-- 1 root root 42 Dec 31 09:02 file1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ sudo chown "$USER:$(id -gn)" file1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ ls -l file1.txt
+-rw-r--r-- 1 rakesh rakesh 42 Dec 31 09:02 file1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ original_umask=$(umask)
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ umask 022
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ touch sample1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ mkdir Folder1
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ ls -ld sample1.txt Folder1
+drwxr-xr-x 2 rakesh rakesh 4096 Dec 31 09:04 Folder1
+-rw-r--r-- 1 rakesh rakesh    0 Dec 31 09:04 sample1.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ umask 077
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ touch sample2.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ mkdir Folder2
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ ls -ld sample2.txt Folder2
+drwx------ 2 rakesh rakesh 4096 Dec 31 09:04 Folder2
+-rw------- 1 rakesh rakesh    0 Dec 31 09:04 sample2.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ umask "$original_umask"
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ ps
+    PID TTY          TIME CMD
+    325 pts/0    00:00:00 bash
+    971 pts/0    00:00:00 ps
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ ps -e
+    PID TTY          TIME CMD
+      1 ?        00:00:00 systemd
+      2 hvc0     00:00:00 init-systemd(Ub
+      3 hvc0     00:00:00 init-watcher
+      7 hvc0     00:00:00 init
+     44 ?        00:00:00 systemd-journal
+     76 ?        00:00:00 systemd-resolve
+     86 ?        00:00:00 systemd-udevd
+    130 ?        00:00:00 chronyd-starter
+    140 ?        00:00:00 cron
+    146 ?        00:00:00 dbus-daemon
+    160 ?        00:00:00 networkd-dispat
+    164 ?        00:00:00 systemd-logind
+    169 ?        00:00:00 wsl-pro-service
+    185 ?        00:00:00 rsyslogd
+    224 ?        00:00:00 chronyd
+    235 ?        00:00:00 chronyd
+    278 ?        00:00:00 unattended-upgr
+    281 tty1     00:00:00 agetty
+    323 ?        00:00:00 SessionLeader
+    324 ?        00:00:00 Relay(325)
+    325 pts/0    00:00:00 bash
+    326 ?        00:00:00 login
+    368 ?        00:00:00 systemd
+    370 ?        00:00:00 (sd-pam)
+    393 pts/1    00:00:00 bash
+   1017 pts/0    00:00:00 ps
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ ps -ef
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 08:59 ?        00:00:00 /sbin/init
+root           2       1  0 08:59 hvc0     00:00:00 /init
+root           3       2  0 08:59 hvc0     00:00:00 init-watcher
+root           7       2  0 08:59 hvc0     00:00:00 plan9 --control-socket 7
+root          44       1  0 08:59 ?        00:00:00 /usr/lib/systemd/systemd
+systemd+      76       1  0 08:59 ?        00:00:00 /usr/lib/systemd/systemd
+root          86       1  0 08:59 ?        00:00:00 /usr/lib/systemd/systemd
+root         130       1  0 08:59 ?        00:00:00 /bin/sh /usr/lib/systemd
+root         140       1  0 08:59 ?        00:00:00 /usr/sbin/cron -f -P
+message+     146       1  0 08:59 ?        00:00:00 @dbus-daemon --system --
+root         160       1  0 08:59 ?        00:00:00 /usr/bin/python3 /usr/bi
+root         164       1  0 08:59 ?        00:00:00 /usr/lib/systemd/systemd
+root         169       1  0 08:59 ?        00:00:00 /usr/libexec/wsl-pro-ser
+syslog       185       1  0 08:59 ?        00:00:00 /usr/sbin/rsyslogd -n -i
+_chrony      224     130  0 08:59 ?        00:00:00 /usr/sbin/chronyd -n -F
+_chrony      235     224  0 08:59 ?        00:00:00 /usr/sbin/chronyd -n -F
+root         278       1  0 08:59 ?        00:00:00 /usr/bin/python3 /usr/sh
+root         281       1  0 08:59 tty1     00:00:00 /usr/sbin/agetty --nores
+root         323       2  0 08:59 ?        00:00:00 /init
+root         324     323  0 08:59 ?        00:00:00 /init
+rakesh       325     324  0 08:59 pts/0    00:00:00 -bash
+root         326       2  0 08:59 ?        00:00:00 login -- rakesh
+rakesh       368       1  0 08:59 ?        00:00:00 /usr/lib/systemd/systemd
+rakesh       370     368  0 08:59 ?        00:00:00 (sd-pam)
+rakesh       393     326  0 08:59 pts/1    00:00:00 -bash
+root        1022      86  0 09:05 ?        00:00:00 (udev-worker)
+rakesh      1028     325  0 09:05 pts/0    00:00:00 ps -ef
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ ps aux
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.0  0.1  24132 15432 ?        Ss   08:59   0:00 /sbin/ini
+root           2  0.0  0.0   3820  2524 hvc0     Sl+  08:59   0:00 /init
+root           3  0.0  0.0   3680  2220 hvc0     S+   08:59   0:00 init-watc
+root           7  0.0  0.0   3820  2292 hvc0     Sl+  08:59   0:00 plan9 --c
+root          44  0.0  0.1  50676 17932 ?        S<s  08:59   0:00 /usr/lib/
+systemd+      76  0.0  0.1  22416 14500 ?        Ss   08:59   0:00 /usr/lib/
+root          86  0.0  0.1  34928 12124 ?        Ss   08:59   0:00 /usr/lib/
+root         130  0.0  0.0   2888  1940 ?        Ss   08:59   0:00 /bin/sh /
+root         140  0.0  0.0   4472  3088 ?        Ss   08:59   0:00 /usr/sbin
+message+     146  0.0  0.0   8796  5404 ?        Ss   08:59   0:00 @dbus-dae
+root         160  0.0  0.2  44096 29820 ?        Ss   08:59   0:00 /usr/bin/
+root         164  0.0  0.0  18436  9396 ?        Ss   08:59   0:00 /usr/lib/
+root         169  0.0  0.1 1792300 15196 ?       Ssl  08:59   0:00 /usr/libe
+syslog       185  0.0  0.0 220548  5836 ?        Ssl  08:59   0:00 /usr/sbin
+_chrony      224  0.0  0.0  23592 11244 ?        S    08:59   0:00 /usr/sbin
+_chrony      235  0.0  0.0  12096  2452 ?        S    08:59   0:00 /usr/sbin
+root         278  0.0  0.2 123464 32544 ?        Ssl  08:59   0:00 /usr/bin/
+root         281  0.0  0.0   5492  2752 tty1     Ss+  08:59   0:00 /usr/sbin
+root         323  0.0  0.0   3824  1492 ?        Ss   08:59   0:00 /init
+root         324  0.0  0.0   3892  1560 ?        S    08:59   0:00 /init
+rakesh       325  0.0  0.0   6264  5604 pts/0    Ss   08:59   0:00 -bash
+root         326  0.0  0.0   8644  5560 ?        Ss   08:59   0:00 login --
+rakesh       368  0.0  0.1  22524 13320 ?        Ss   08:59   0:00 /usr/lib/
+rakesh       370  0.0  0.0  22920  4076 ?        S    08:59   0:00 (sd-pam)
+rakesh       393  0.0  0.0   6136  5476 pts/1    Ss+  08:59   0:00 -bash
+rakesh      1040  0.0  0.0   7160  4392 pts/0    R+   09:05   0:00 ps aux
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ top
+top - 09:05:30 up 6 min,  1 user,  load average: 0.05, 0.05, 0.01
+Tasks:  28 total,   1 running,  27 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni, 99.9 id,  0.0 wa,  0.0 hi,  0.0 si,  0.
+MiB Mem :  11815.9 total,  11153.1 free,    565.8 used,    264.1 buff/cache
+MiB Swap:   3072.0 total,   3072.0 free,      0.0 used.  11250.0 avail Mem
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+
+      1 root      20   0   24132  15432  11624 S   0.0   0.1   0:00.34
+      2 root      20   0    3820   2524   2392 S   0.0   0.0   0:00.01
+      3 root      20   0    3680   2220   2120 S   0.0   0.0   0:00.00
+      7 root      20   0    3820   2292   2184 S   0.0   0.0   0:00.00
+     44 root      19  -1   50676  17936  16676 S   0.0   0.1   0:00.07
+     76 systemd+  20   0   22416  14500  12008 S   0.0   0.1   0:00.03
+     86 root      20   0   34928  12124   9156 S   0.0   0.1   0:00.27
+    130 root      20   0    2888   1940   1816 S   0.0   0.0   0:00.04
+    140 root      20   0    4472   3088   2844 S   0.0   0.0   0:00.00
+    146 message+  20   0    8796   5404   4720 S   0.0   0.0   0:00.02
+    160 root      20   0   44096  29820  14688 S   0.0   0.2   0:00.13
+    164 root      20   0   18436   9396   8148 S   0.0   0.1   0:00.06
+    169 root      20   0 1792300  15204  12548 S   0.0   0.1   0:00.07
+    185 syslog    20   0  220548   5836   4580 S   0.0   0.0   0:00.03
+    224 _chrony   20   0   23592  11244   7288 S   0.0   0.1   0:00.03
+    235 _chrony   20   0   12096   2452   1812 S   0.0   0.0   0:00.00
+    278 root      20   0  123464  32544  17936 S   0.0   0.3   0:00.09
+    281 root      20   0    5492   2752   2564 S   0.0   0.0   0:00.00
+    323 root      20   0    3824   1492   1364 S   0.0   0.0   0:00.00
+    324 root      20   0    3892   1560   1364 S   0.0   0.0   0:00.01
+    325 rakesh    20   0    6264   5604   3928 S   0.0   0.0   0:00.09
+    326 root      20   0    8644   5560   4720 S   0.0   0.0   0:00.00
+    368 rakesh    20   0   22524  13320  10864 S   0.0   0.1   0:00.07
+    370 rakesh    20   0   22920   4076   2076 S   0.0   0.0   0:00.00
+    393 rakesh    20   0    6136   5476   3928 S   0.0   0.0   0:00.01
+   1054 rakesh    20   0    8172   6008   3900 R   0.0   0.0   0:00.00
+   1055 root      20   0   34932   6324   3324 S   0.0   0.1   0:00.00
+   1056 root      20   0   34932   6324   3324 S   0.0   0.1   0:00.00
+
+
+
+
+
+
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ sleep 300 &
+[1] 1068
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ echo $!
+1068
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ kill $! 1068
+[1]+  Terminated                 sleep 300
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ sleep 300
+^Z
+[1]+  Stopped                    sleep 300
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ jobs
+[1]+  Stopped                    sleep 300
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ bg %1
+[1]+ sleep 300 &
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ fg %1
+sleep 300
+^C
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ mkdir -p Source
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ touch Source/file1.txt Source/file2.txt Source/file3.txt Source/file4.csv
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ ls Source
+file1.txt  file2.txt  file3.txt  file4.csv
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ cat > file_management.sh <<'EOF'
+> #!/bin/bash
+
+source="Source"
+backup="Backup"
+count=0
+
+if [ ! -d "$backup" ]
+then
+    mkdir "$backup"
+    echo "Backup directory created"
+fi
+
+for file in "$source"/*.txt
+do
+    if [ -f "$file" ]
+    then
+        if cp "$file" "$backup/"
+        then
+            echo "Copied: $file"
+            count=$((count+1))
+        fi
+    fi
+done
+
+echo "Total files copied: $count"
+EOF
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ chmod +x file_management.sh
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ ./file_management.sh
+Backup directory created
+Copied: Source/file1.txt
+Copied: Source/file2.txt
+Copied: Source/file3.txt
+Total files copied: 3
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ ls Backup
+file1.txt  file2.txt  file3.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$ ls -l
+total 28
+drwxr-xr-x 2 rakesh rakesh 4096 Dec 31 09:07 Backup
+drwxr-xr-x 2 rakesh rakesh 4096 Dec 31 09:04 Folder1
+drwx------ 2 rakesh rakesh 4096 Dec 31 09:04 Folder2
+drwxr-xr-x 2 rakesh rakesh 4096 Dec 31 09:06 Source
+-rw-r--r-- 1 rakesh rakesh   42 Dec 31 09:02 file1.txt
+-rwxr-xr-x 1 rakesh rakesh  371 Dec 31 09:07 file_management.sh
+-rwxr--r-- 1 rakesh rakesh   37 Dec 31 09:02 hello.sh
+-rw-r--r-- 1 rakesh rakesh    0 Dec 31 09:04 sample1.txt
+-rw------- 1 rakesh rakesh    0 Dec 31 09:04 sample2.txt
+rakesh@LAPTOP-3JMOSN49:~/os-lab-2$

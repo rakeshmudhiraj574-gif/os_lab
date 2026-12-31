@@ -1,0 +1,52 @@
+rakesh@LAPTOP-3JMOSN49:~$ cd OS_Practicals/practical3
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ pwd
+/home/rakesh/OS_Practicals/practical3
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ python3 --version
+Python 3.14.4
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ cd OS_Practicals/practicarakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ gcc --version
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ nano process_info.py
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ python3 process_info.py
+Process ID: 2136
+Parent Process ID: 2044
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ python3 process_info.py
+Process ID: 2146
+Parent Process ID: 2044
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ nano fork_demo.py
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ python3 fork_demo.py
+Parent Process
+Parent PID: 2174
+Child PID: 2175
+Child Process
+Child PID: 2175
+Parent PID: 2174
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ nano wait_demo.py
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ python3 wait_demo.py
+Parent Process Waiting
+Child Process Started
+Child PID: 2198
+Child Process Finished
+Parent Process Resumed
+Parent Process PID: 2197
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ nano exec_demo.py
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ python3 exec_demo.py
+Before exec()
+New program executed using exec()
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ echo -e "Welcome to Operating Systems Lab\nLearning File System Calls\nPython Practical Session 3" > source.txt
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ cat source.txt
+Welcome to Operating Systems Lab
+Learning File System Calls
+Python Practical Session 3
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ nano file_copy.py
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ python3 file_copy.py
+File copied successfully
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ cat destination.txt
+Welcome to Operating Systems Lab
+Learning File System Calls
+Python Practical Session 3
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$ diff source.txt destination.txt
+rakesh@LAPTOP-3JMOSN49:~/OS_Practicals/practical3$
